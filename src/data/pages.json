@@ -3088,7 +3088,7 @@
             },
             {
               "type": "html",
-              "html": "<div>\n<p>Bio Coming Soon!</p> </div>"
+              "html": "<div>\n </div>"
             },
             {
               "type": "html",
