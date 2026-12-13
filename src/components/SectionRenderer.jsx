@@ -305,6 +305,11 @@ export default function SectionRenderer({
   const cols = section.columns || []
   if (!cols.length) return null
 
+  const firstBlocks = Array.isArray(cols[0]) ? cols[0] : cols[0]?.blocks || []
+  if (cols.length === 1 && firstBlocks.length === 1 && firstBlocks[0]?.type === 'testimonials') {
+    return <TestimonialCarousel items={firstBlocks[0].items} fullBleed />
+  }
+
   const opts = { teamGrid, roundPhotos, aquaHeadings, centeredHeader }
 
   const variantClass =

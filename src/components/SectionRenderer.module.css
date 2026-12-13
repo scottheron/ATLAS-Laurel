@@ -145,8 +145,14 @@
 .btnRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
+}
+
+.btnRow > a,
+.btnRow > span {
+  min-width: 240px;
+  text-align: center;
 }
 
 .ctaCard {

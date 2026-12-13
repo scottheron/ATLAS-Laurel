@@ -4,6 +4,7 @@ import posts from '../data/posts.json'
 import { withBase } from '../lib/url'
 import RichHtml from '../components/RichHtml'
 import Sidebar from '../components/Sidebar'
+import NotFoundPage from './NotFoundPage'
 import styles from './BlogPostPage.module.css'
 
 export default function BlogPostPage({ slug: propSlug }) {
@@ -18,7 +19,7 @@ export default function BlogPostPage({ slug: propSlug }) {
     }
   }, [post])
 
-  if (!post) return null
+  if (!post) return <NotFoundPage />
 
   const prev = idx > 0 ? posts[idx - 1] : null
   const next = idx < posts.length - 1 ? posts[idx + 1] : null
