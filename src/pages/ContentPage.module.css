@@ -1,0 +1,25 @@
+.banner {
+  background: var(--color-primary);
+  color: var(--color-white);
+  text-align: center;
+  padding: 58px 20px;
+}
+
+.bannerTitle {
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.bannerSub {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: var(--font-heading);
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 400;
+  margin: 0 auto;
+  max-width: 780px;
+}

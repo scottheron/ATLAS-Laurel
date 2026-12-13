@@ -1,0 +1,38 @@
+.wrap {
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+.item + .item {
+  border-top: 1px solid var(--color-border);
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--color-white);
+  border: none;
+  text-align: left;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.trigger:hover {
+  background: var(--color-surface);
+}
+
+.body {
+  padding: 0 20px 18px;
+  color: var(--color-text);
+  font-size: 15px;
+  line-height: 1.65;
+}
