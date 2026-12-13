@@ -13,7 +13,7 @@
 
 .hero {
   position: relative;
-  min-height: 510px;
+  min-height: 500px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -123,7 +123,7 @@
   text-align: center;
   color: #1e6a94;
   font-family: var(--font-heading);
-  font-size: clamp(24px, 3vw, 31px);
+  font-size: clamp(22px, 2.5vw, 25px);
   font-weight: 500;
   margin: 0 0 12px;
 }
@@ -139,7 +139,7 @@
 
 .introGrid {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: 2.15fr 1fr;
   gap: 44px;
   align-items: start;
 }
@@ -219,7 +219,8 @@
 }
 
 .assocLogoImg {
-  max-height: 82px;
+  height: 125px;
+  max-height: 125px;
   max-width: 190px;
   width: auto;
   height: auto;
@@ -230,14 +231,14 @@
 .goalSection {
   background: var(--color-primary);
   color: var(--color-white);
-  padding: 64px 0 72px;
+  padding: 48px 0 56px;
 }
 
 .goalHeading {
   text-align: center;
   color: var(--color-white);
   font-family: var(--font-heading);
-  font-size: clamp(24px, 3vw, 32px);
+  font-size: clamp(24px, 2.8vw, 30px);
   font-weight: 500;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -254,7 +255,7 @@
 .goalRows {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 28px;
   max-width: 980px;
   margin: 0 auto;
 }
@@ -276,8 +277,8 @@
 }
 
 .goalCircleImg {
-  width: 245px;
-  height: 245px;
+  width: 205px;
+  height: 205px;
   border-radius: 50%;
   border: 9px solid var(--color-white);
   object-fit: cover;
@@ -287,9 +288,9 @@
 .goalItemTitle {
   color: var(--color-white);
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 500;
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 
 .goalItemCopy p {
@@ -309,7 +310,7 @@
   text-align: center;
   color: #1e6a94;
   font-family: var(--font-heading);
-  font-size: clamp(24px, 3vw, 31px);
+  font-size: clamp(22px, 2.5vw, 25px);
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -432,7 +433,7 @@
 .overlayTile {
   position: relative;
   display: block;
-  height: 390px;
+  height: 400px;
   overflow: hidden;
   text-decoration: none;
 }
@@ -517,8 +518,9 @@
 }
 
 .insuranceLogoImg {
-  max-height: 86px;
-  max-width: 240px;
+  height: 150px;
+  max-height: 150px;
+  max-width: 260px;
   width: auto;
   height: auto;
   object-fit: contain;
@@ -527,9 +529,10 @@
 /* Section 9: Office Exterior Photo Banner */
 .officeBanner {
   width: 100%;
-  height: 410px;
+  height: 500px;
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
 }
 
 /* Section 10: Visit Our One-of-a-Kind Office */
@@ -624,7 +627,7 @@
 
 .fullMap {
   width: 100%;
-  height: 440px;
+  height: 450px;
   border: 0;
   display: block;
 }
@@ -649,6 +652,12 @@
 
   .officeBanner {
     height: 280px;
+    background-attachment: scroll;
+  }
+
+  .insuranceLogoImg {
+    height: auto;
+    max-height: 120px;
   }
 }
 
