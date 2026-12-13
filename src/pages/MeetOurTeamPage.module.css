@@ -1,0 +1,210 @@
+.banner {
+  background: #25505a;
+  color: #ffffff;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.bannerInner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.bannerTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(30px, 3.6vw, 45px);
+  font-weight: 400;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0 0 18px;
+}
+
+.bannerSub {
+  font-family: var(--font-heading);
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 400;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 0;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.teamSection {
+  background: #ffffff;
+  padding: 42px 0 60px;
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #27341a;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 12px;
+}
+
+.subheading {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #57c5cc;
+  text-align: center;
+  margin: 0 0 40px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 44px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  border-radius: 0;
+}
+
+.name {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #25505a;
+  margin: 16px 0 4px;
+}
+
+.role {
+  font-family: var(--font-heading);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #57c5cc;
+  margin: 0;
+}
+
+/* Full-bleed Team Group Photo Banner */
+.groupBanner {
+  width: 100%;
+  height: 650px;
+  background-color: #25505a;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Bottom CTA Band */
+.ctaSection {
+  background-color: #f7f9f9;
+  background-repeat: repeat;
+  background-position: top left;
+  padding: 50px 0 58px;
+  text-align: center;
+}
+
+.ctaHeading {
+  font-family: var(--font-heading);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #27341a;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.ctaSub {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #25505a;
+  margin: 0 0 30px;
+}
+
+.ctaRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.ctaBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+  padding: 10px 16px;
+  border-radius: 3px;
+  background: #25505a;
+  color: #ffffff;
+  font-family: var(--font-accent);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: filter 0.18s ease;
+}
+
+.ctaBtn:hover {
+  filter: brightness(1.08);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .groupBanner {
+    height: 420px;
+    background-attachment: scroll;
+  }
+}
+
+@media (max-width: 600px) {
+  .banner {
+    min-height: 200px;
+    padding: 32px 18px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+
+  .groupBanner {
+    height: 280px;
+    background-attachment: scroll;
+  }
+
+  .ctaRow {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
