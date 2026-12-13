@@ -3,63 +3,71 @@ import { Link, useParams } from 'react-router-dom'
 import posts from '../data/posts.json'
 import { withBase } from '../lib/url'
 import RichHtml from '../components/RichHtml'
-import NotFoundPage from './NotFoundPage'
+import Sidebar from '../components/Sidebar'
 import styles from './BlogPostPage.module.css'
 
-export default function BlogPostPage() {
-  const { slug } = useParams()
+export default function BlogPostPage({ slug: propSlug }) {
+  const params = useParams()
+  const slug = propSlug || params.slug
   const idx = posts.findIndex((p) => p.slug === slug)
-  const post = idx >= 0 ? posts[idx] : null
+  const post = posts[idx]
 
   useEffect(() => {
-    if (post) {
-      document.title = `${post.title} | Laurel Dental Clinic`
+    if (post?.title) {
+      document.title = `${post.title} - Laurel Dental Clinic`
     }
   }, [post])
 
-  if (!post) return <NotFoundPage />
+  if (!post) return null
 
-  const newer = idx > 0 ? posts[idx - 1] : null
-  const older = idx < posts.length - 1 ? posts[idx + 1] : null
+  const prev = idx > 0 ? posts[idx - 1] : null
+  const next = idx < posts.length - 1 ? posts[idx + 1] : null
 
   return (
-    <div data-testid="blog-post-page">
-      <section className={styles.banner} data-testid="page-banner">
+    <div data-testid={`post-${slug}`}>
+      <section className={styles.banner}>
         <div className="container">
-          <h1 className={styles.bannerTitle}>{post.title}</h1>
           <div className={styles.meta}>
-            {post.displayDate}
-            {post.categories?.length ? ` · ${post.categories.join(', ')}` : ''}
+            {post.date && <time dateTime={post.date}>{post.date}</time>}
+            {post.categories?.length > 0 && <span> · {post.categories.join(', ')}</span>}
           </div>
+          <h1 className={styles.title}>{post.title}</h1>
         </div>
       </section>
 
-      <article className={styles.article}>
-        {post.featuredImage && (
-          <img
-            src={withBase(post.featuredImage)}
-            alt={post.title}
-            className={styles.featured}
-          />
-        )}
-        <RichHtml html={post.html} className={styles.body} />
+      <div className="container">
+        <div className={styles.layout}>
+          <article className={styles.article}>
+            {(post.featuredImage || post.featured_image) && (
+              <img
+                src={withBase(((post.featuredImage || post.featured_image).startsWith("/") ? (post.featuredImage || post.featured_image) : `/images/${post.featuredImage || post.featured_image}`))}
+                alt={post.title}
+                className={styles.featured}
+              />
+            )}
+            <RichHtml html={post.html} className={styles.body} />
 
-        <div className={styles.navRow}>
-          <div>
-            {newer && (
-              <Link to={newer.path}>← {newer.title}</Link>
-            )}
-          </div>
-          <Link to="/blog" className="btn btn-outline">
-            All Blog Posts
-          </Link>
-          <div>
-            {older && (
-              <Link to={older.path}>{older.title} →</Link>
-            )}
-          </div>
+            <nav className={styles.postNav} aria-label="Post navigation">
+              <div>
+                {prev && (
+                  <Link to={`/${prev.slug}`} className={styles.navLink}>
+                    ← {prev.title}
+                  </Link>
+                )}
+              </div>
+              <div>
+                {next && (
+                  <Link to={`/${next.slug}`} className={styles.navLink}>
+                    {next.title} →
+                  </Link>
+                )}
+              </div>
+            </nav>
+          </article>
+
+          <Sidebar />
         </div>
-      </article>
+      </div>
     </div>
   )
 }

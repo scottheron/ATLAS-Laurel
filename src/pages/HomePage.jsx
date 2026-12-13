@@ -57,7 +57,7 @@ export default function HomePage() {
     <div data-testid="home-page">
       <div
         className={styles.waveBanner}
-        style={{ backgroundImage: `linear-gradient(rgba(37, 80, 90, 0.88), rgba(37, 80, 90, 0.88)), url(${withBase('/images/ballard-light-pattern2.png')})` }}
+        style={{ backgroundColor: '#25505A', backgroundImage: `url(${withBase('/images/ballard-light-pattern2.png')})`, backgroundBlendMode: 'multiply' }}
       >
         Searching for a Port Angeles Dentist Near Me? Laurel Dental Clinic is here to help!
       </div>
@@ -98,13 +98,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      {bodySections.map((section, idx) => (
-        <SectionRenderer
-          key={idx}
-          section={section}
-          variant={idx % 2 === 1 ? 'tint' : 'white'}
-        />
-      ))}
+      {bodySections.map((section, idx) => {
+        const isGoal = idx === 3
+        const isIntro = idx === 0
+        const variant = isGoal ? 'teal' : idx % 2 === 1 ? 'tint' : 'white'
+        return (
+          <SectionRenderer
+            key={idx}
+            section={section}
+            variant={variant}
+            roundPhotos={isGoal}
+            centeredHeader={isIntro || isGoal}
+          />
+        )
+      })}
     </div>
   )
 }

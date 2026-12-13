@@ -23,3 +23,21 @@
   margin: 0 auto;
   max-width: 780px;
 }
+
+.sidebarLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  padding: 40px 0 60px;
+  align-items: start;
+}
+
+.mainCol {
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .sidebarLayout {
+    grid-template-columns: 1fr;
+  }
+}

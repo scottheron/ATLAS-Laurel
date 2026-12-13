@@ -36,16 +36,190 @@ function SmartLink({ href, className, children }) {
   )
 }
 
-function renderBlock(block, key) {
+function colGridClass(len) {
+  if (len <= 1) return styles.cols1
+  if (len === 2) return styles.cols2
+  if (len === 3) return styles.cols3
+  return styles.cols4
+}
+
+function ListIcon({ text, href }) {
+  const lower = `${text || ''} ${href || ''}`.toLowerCase()
+  if (/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i.test(text || '')) {
+    return (
+      <svg className={styles.listSvg} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 11h-4v-2h2V7h2v6z" />
+      </svg>
+    )
+  }
+  if (lower.includes('tel:') || lower.includes('phone') || /\(\d{3}\)/.test(text || '')) {
+    return (
+      <svg className={styles.listSvg} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z" />
+      </svg>
+    )
+  }
+  if (lower.includes('mailto:') || lower.includes('email') || lower.includes('@')) {
+    return (
+      <svg className={styles.listSvg} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+      </svg>
+    )
+  }
+  if (lower.includes('3rd st') || lower.includes('port angeles, wa') || lower.includes('maps')) {
+    return (
+      <svg className={styles.listSvg} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
+      </svg>
+    )
+  }
+  return (
+    <span className={styles.iconListBullet} aria-hidden="true">
+      ▸
+    </span>
+  )
+}
+
+function groupBlocks(blocks) {
+  const out = []
+  let i = 0
+  while (i < blocks.length) {
+    const b = blocks[i]
+    if (['image', 'button', 'cta-card', 'list'].includes(b.type)) {
+      let j = i + 1
+      while (j < blocks.length && blocks[j].type === b.type) j++
+      if (j - i >= 2) {
+        out.push({ type: `${b.type}-group`, items: blocks.slice(i, j) })
+        i = j
+        continue
+      }
+    }
+    out.push(b)
+    i++
+  }
+  return out
+}
+
+function renderColumn(col, key, opts) {
+  const blocks = Array.isArray(col) ? col : col.blocks || []
+  const grouped = groupBlocks(blocks)
+  return (
+    <div key={key} className={`${styles.column} ${opts.teamGrid ? styles.teamCol : ''}`}>
+      {grouped.map((block, bIdx) => renderBlock(block, `${key}-${bIdx}`, opts))}
+    </div>
+  )
+}
+
+function renderCtaCard(block, key, opts) {
+  const hasBody = Boolean(block.title || block.text || block.href)
+  if (opts.teamGrid) {
+    return (
+      <div key={key} className={styles.teamCard}>
+        {block.image && (
+          <img src={withBase(block.image)} alt={block.title || 'Laurel Dental Clinic team member'} className={styles.teamImg} />
+        )}
+        {block.title && <h3 className={styles.teamName}>{block.title}</h3>}
+        {block.text && <p className={styles.teamRole}>{block.text}</p>}
+      </div>
+    )
+  }
+  return (
+    <div key={key} className={styles.ctaCard}>
+      {block.image && (
+        <img src={withBase(block.image)} alt={block.title || ''} className={styles.ctaImg} />
+      )}
+      {hasBody && (
+        <div className={styles.ctaBody}>
+          {block.title && <h3 className={styles.ctaTitle}>{block.title}</h3>}
+          {block.text && <p className={styles.ctaText}>{block.text}</p>}
+          {block.href && (
+            <div>
+              <SmartLink href={block.href} className="btn btn-teal">
+                {block.buttonText || 'Learn More'}
+              </SmartLink>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function renderBlock(block, key, opts) {
   switch (block.type) {
+    case 'row': {
+      const cols = block.columns || []
+      if (!cols.length) return null
+      return (
+        <div key={key} className={`${styles.innerRow} ${colGridClass(cols.length)}`}>
+          {cols.map((c, idx) => renderColumn(c, `${key}-c${idx}`, opts))}
+        </div>
+      )
+    }
+    case 'image-group':
+      return (
+        <div key={key} className={styles.logoRow}>
+          {block.items.map((item, idx) => {
+            const img = <img src={withBase(item.src)} alt={item.alt || ''} className={styles.logoImg} />
+            return item.href ? (
+              <SmartLink key={idx} href={item.href} className={styles.logoLink}>
+                {img}
+              </SmartLink>
+            ) : (
+              <span key={idx} className={styles.logoLink}>
+                {img}
+              </span>
+            )
+          })}
+        </div>
+      )
+    case 'button-group':
+      return (
+        <div key={key} className={styles.btnRow}>
+          {block.items.map((item, idx) => (
+            <SmartLink key={idx} href={item.href} className="btn btn-teal">
+              {item.text}
+            </SmartLink>
+          ))}
+        </div>
+      )
+    case 'cta-card-group':
+      return (
+        <div key={key} className={`${styles.ctaGrid} ${colGridClass(Math.min(block.items.length, 3))}`}>
+          {block.items.map((item, idx) => renderCtaCard(item, `${key}-cta${idx}`, opts))}
+        </div>
+      )
+    case 'list-group':
+      return (
+        <div key={key} className={`${styles.listGrid} ${colGridClass(Math.min(block.items.length, 3))}`}>
+          {block.items.map((listBlock, idx) => (
+            <ul key={idx} className={styles.iconList}>
+              {listBlock.items.map((item, i) => (
+                <li key={i} className={styles.iconListItem}>
+                  <ListIcon text={item.text} href={item.href} />
+                  {item.href ? <SmartLink href={item.href}>{item.text}</SmartLink> : <span>{item.text}</span>}
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      )
     case 'anchor':
       return <div key={key} id={block.id} />
     case 'divider':
       return <hr key={key} className={styles.divider} />
     case 'heading': {
       const Tag = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'].includes(block.level) ? block.level : 'h2'
+      const hClass =
+        opts.aquaHeadings && Tag === 'h2'
+          ? styles.aquaHeading
+          : opts.centeredHeader && (Tag === 'h2' || Tag === 'h3')
+            ? Tag === 'h2'
+              ? styles.centerHeading
+              : styles.centerAquaSub
+            : ''
       return (
-        <Tag key={key}>
+        <Tag key={key} className={hClass}>
           {block.href ? <SmartLink href={block.href}>{block.text}</SmartLink> : block.text}
         </Tag>
       )
@@ -53,7 +227,8 @@ function renderBlock(block, key) {
     case 'html':
       return <RichHtml key={key} html={block.html} className={styles.richText} />
     case 'image': {
-      const img = <img src={withBase(block.src)} alt={block.alt || ''} className={styles.image} loading="lazy" />
+      const imgClass = opts.roundPhotos ? styles.roundImg : styles.image
+      const img = <img src={withBase(block.src)} alt={block.alt || ''} className={imgClass} />
       return block.href ? (
         <SmartLink key={key} href={block.href} className={styles.imageWrap}>
           {img}
@@ -67,30 +242,13 @@ function renderBlock(block, key) {
     case 'button':
       return (
         <div key={key}>
-          <SmartLink href={block.href} className="btn btn-green">
+          <SmartLink href={block.href} className="btn btn-teal">
             {block.text}
           </SmartLink>
         </div>
       )
     case 'cta-card':
-      return (
-        <div key={key} className={styles.ctaCard}>
-          {block.image && (
-            <img src={withBase(block.image)} alt={block.title || ''} className={styles.ctaImg} loading="lazy" />
-          )}
-          <div className={styles.ctaBody}>
-            {block.title && <h3 className={styles.ctaTitle}>{block.title}</h3>}
-            {block.text && <p className={styles.ctaText}>{block.text}</p>}
-            {block.href && (
-              <div>
-                <SmartLink href={block.href} className="btn btn-green">
-                  {block.buttonText || 'Learn More'}
-                </SmartLink>
-              </div>
-            )}
-          </div>
-        </div>
-      )
+      return renderCtaCard(block, key, opts)
     case 'icon-box':
       return (
         <div key={key} className={styles.iconBox}>
@@ -107,9 +265,7 @@ function renderBlock(block, key) {
         <ul key={key} className={styles.iconList}>
           {block.items.map((item, i) => (
             <li key={i} className={styles.iconListItem}>
-              <span className={styles.iconListBullet} aria-hidden="true">
-                ▸
-              </span>
+              <ListIcon text={item.text} href={item.href} />
               {item.href ? <SmartLink href={item.href}>{item.text}</SmartLink> : <span>{item.text}</span>}
             </li>
           ))}
@@ -137,18 +293,19 @@ function renderBlock(block, key) {
   }
 }
 
-export default function SectionRenderer({ section, variant = 'white' }) {
+export default function SectionRenderer({
+  section,
+  variant = 'white',
+  teamGrid = false,
+  roundPhotos = false,
+  aquaHeadings = false,
+  centeredHeader = false,
+  compact = false,
+}) {
   const cols = section.columns || []
   if (!cols.length) return null
 
-  const colClass =
-    cols.length === 1
-      ? styles.cols1
-      : cols.length === 2
-        ? styles.cols2
-        : cols.length === 3
-          ? styles.cols3
-          : styles.cols4
+  const opts = { teamGrid, roundPhotos, aquaHeadings, centeredHeader }
 
   const variantClass =
     variant === 'tint'
@@ -160,14 +317,10 @@ export default function SectionRenderer({ section, variant = 'white' }) {
           : ''
 
   return (
-    <section className={`${styles.section} ${variantClass}`}>
-      <div className="container">
-        <div className={`${styles.grid} ${colClass}`}>
-          {cols.map((blocks, cIdx) => (
-            <div key={cIdx} className={styles.column}>
-              {blocks.map((block, bIdx) => renderBlock(block, `${cIdx}-${bIdx}`))}
-            </div>
-          ))}
+    <section className={`${compact ? styles.sectionCompact : styles.section} ${variantClass}`}>
+      <div className={compact ? '' : 'container'}>
+        <div className={`${styles.grid} ${colGridClass(cols.length)}`}>
+          {cols.map((col, idx) => renderColumn(col, `col-${idx}`, opts))}
         </div>
       </div>
     </section>

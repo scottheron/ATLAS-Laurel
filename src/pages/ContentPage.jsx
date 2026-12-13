@@ -1,42 +1,61 @@
 import { useEffect } from 'react'
 import pages from '../data/pages.json'
 import SectionRenderer from '../components/SectionRenderer'
+import Sidebar from '../components/Sidebar'
 import styles from './ContentPage.module.css'
 
-function extractBanner(sections) {
-  if (!sections?.length) return { title: '', subtitle: '', rest: [] }
-  const first = sections[0]
-  if (first.columns?.length === 1) {
-    const blocks = first.columns[0]
-    const headings = blocks.filter((b) => b.type === 'heading')
-    const hasOnlyHeaderish = blocks.every((b) => b.type === 'heading' || b.type === 'divider' || b.type === 'anchor')
-    if (headings.length >= 1 && hasOnlyHeaderish) {
-      return {
-        title: headings[0].text,
-        subtitle: headings[1]?.text || '',
-        rest: sections.slice(1),
-      }
-    }
-  }
-  return { title: '', subtitle: '', rest: sections }
-}
+const SIDEBAR_SLUGS = new Set([
+  'dental-implants',
+  'invisalign',
+  'fillings',
+  'sedation-dentistry',
+  'dental-crowns',
+  'root-canals',
+  'wisdom-teeth-surgeries',
+])
 
 export default function ContentPage({ slug }) {
   const page = pages[slug]
 
   useEffect(() => {
-    if (page?.metaTitle) {
-      document.title = page.metaTitle
+    if (page?.title) {
+      document.title = `${page.title} - Laurel Dental Clinic`
     }
   }, [page])
 
   if (!page) return null
 
-  const { title, subtitle, rest } = extractBanner(page.sections)
+  const title = page.bannerTitle || page.title
+  const subtitle = page.bannerSubtitle || ''
+  const sections = page.sections || []
+  const hasSidebar = SIDEBAR_SLUGS.has(slug)
+
+  if (hasSidebar) {
+    return (
+      <div data-testid={`page-${slug}`}>
+        <section className={styles.banner} data-testid="page-banner">
+          <div className="container">
+            <h1 className={styles.bannerTitle}>{title}</h1>
+            {subtitle && <p className={styles.bannerSub}>{subtitle}</p>}
+          </div>
+        </section>
+        <div className="container">
+          <div className={styles.sidebarLayout}>
+            <div className={styles.mainCol}>
+              {sections.map((section, idx) => (
+                <SectionRenderer key={idx} section={section} variant="white" compact />
+              ))}
+            </div>
+            <Sidebar />
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div data-testid={`page-${slug}`}>
-      {title && (
+      {title && slug !== 'new-patient' && (
         <section className={styles.banner} data-testid="page-banner">
           <div className="container">
             <h1 className={styles.bannerTitle}>{title}</h1>
@@ -45,12 +64,37 @@ export default function ContentPage({ slug }) {
         </section>
       )}
 
-      {rest.map((section, idx) => {
+      {sections.map((section, idx) => {
         let variant = idx % 2 === 1 ? 'tint' : 'white'
-        if (slug === 'contact-us' && idx === 0) {
-          variant = 'blue'
+        let teamGrid = false
+        let aquaHeadings = false
+        let centeredHeader = false
+
+        if (slug === 'contact-us') {
+          if (idx === 0) variant = 'blue'
+          if (idx === 3) variant = 'teal'
         }
-        return <SectionRenderer key={idx} section={section} variant={variant} />
+        if (slug === 'meet-our-team') {
+          if (idx === 0) centeredHeader = true
+          if (section.columns?.length === 4) {
+            teamGrid = true
+            variant = 'white'
+          }
+        }
+        if (slug === 'meet-our-doctors') {
+          if (idx === 0 || idx === 2) aquaHeadings = true
+        }
+
+        return (
+          <SectionRenderer
+            key={idx}
+            section={section}
+            variant={variant}
+            teamGrid={teamGrid}
+            aquaHeadings={aquaHeadings}
+            centeredHeader={centeredHeader}
+          />
+        )
       })}
     </div>
   )

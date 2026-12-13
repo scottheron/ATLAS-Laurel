@@ -60,7 +60,7 @@
 }
 
 .logoImg {
-  height: 64px;
+  height: 60px;
   width: auto;
   object-fit: contain;
 }
@@ -243,6 +243,6 @@
   }
 
   .logoImg {
-    height: 54px;
+    height: 60px;
   }
 }
