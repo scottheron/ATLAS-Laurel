@@ -46,9 +46,9 @@
 
 .heading {
   font-family: var(--font-heading);
-  font-size: 30px;
+  font-size: 35px;
   font-weight: 400;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #27341a;
   text-transform: uppercase;
   text-align: center;
@@ -90,16 +90,16 @@
 
 .name {
   font-family: var(--font-heading);
-  font-size: 20px;
+  font-size: 28px;
   font-weight: 400;
-  line-height: 1.3;
-  color: #25505a;
+  line-height: 1.25;
+  color: #27341a;
   margin: 16px 0 4px;
 }
 
 .role {
   font-family: var(--font-heading);
-  font-size: 15px;
+  font-size: 18px;
   font-weight: 400;
   line-height: 1.35;
   color: #57c5cc;

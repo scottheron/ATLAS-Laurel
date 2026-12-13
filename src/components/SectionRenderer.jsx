@@ -36,6 +36,22 @@ function SmartLink({ href, className, children }) {
   )
 }
 
+
+function isSmallIconSrc(src) {
+  if (!src) return false
+  return /150x150|-p553|icon/i.test(src)
+}
+
+function isButtonOnlyCol(col) {
+  const blocks = Array.isArray(col) ? col : col?.blocks || []
+  return blocks.length === 1 && blocks[0]?.type === "button"
+}
+
+function isSmallIconCol(col) {
+  const blocks = Array.isArray(col) ? col : col?.blocks || []
+  return blocks.length === 1 && blocks[0]?.type === "image" && isSmallIconSrc(blocks[0]?.src)
+}
+
 function colGridClass(len) {
   if (len <= 1) return styles.cols1
   if (len === 2) return styles.cols2
@@ -75,7 +91,7 @@ function ListIcon({ text, href }) {
   }
   return (
     <span className={styles.iconListBullet} aria-hidden="true">
-      ▸
+      ✓
     </span>
   )
 }
@@ -150,8 +166,35 @@ function renderBlock(block, key, opts) {
     case 'row': {
       const cols = block.columns || []
       if (!cols.length) return null
+      const allButtons = cols.length >= 2 && cols.every(isButtonOnlyCol)
+      if (allButtons) {
+        return (
+          <div key={key} className={`${styles.ctaBarRow} ${colGridClass(cols.length)}`}>
+            {cols.map((c, idx) => {
+              const btn = (Array.isArray(c) ? c : c.blocks)[0]
+              const isGreen = cols.length === 3 && idx === 1 && /new patient/i.test(btn.text || "")
+              return (
+                <SmartLink
+                  key={`${key}-b${idx}`}
+                  href={btn.href}
+                  className={`${styles.ctaBarBtn} ${isGreen ? styles.ctaBarGreen : ""}`}
+                >
+                  {btn.text}
+                </SmartLink>
+              )
+            })}
+          </div>
+        )
+      }
+      const rightIsIcon = cols.length === 2 && isSmallIconCol(cols[1])
+      const leftIsIcon = cols.length === 2 && isSmallIconCol(cols[0])
+      const rowCls = rightIsIcon
+        ? styles.iconRowRight
+        : leftIsIcon
+          ? styles.iconRowLeft
+          : colGridClass(cols.length)
       return (
-        <div key={key} className={`${styles.innerRow} ${colGridClass(cols.length)}`}>
+        <div key={key} className={`${styles.innerRow} ${rowCls}`}>
           {cols.map((c, idx) => renderColumn(c, `${key}-c${idx}`, opts))}
         </div>
       )
@@ -175,12 +218,19 @@ function renderBlock(block, key, opts) {
       )
     case 'button-group':
       return (
-        <div key={key} className={styles.btnRow}>
-          {block.items.map((item, idx) => (
-            <SmartLink key={idx} href={item.href} className="btn btn-teal">
-              {item.text}
-            </SmartLink>
-          ))}
+        <div key={key} className={`${styles.ctaBarRow} ${colGridClass(Math.min(block.items.length, 3))}`}>
+          {block.items.map((item, idx) => {
+            const isGreen = block.items.length === 3 && idx === 1 && /new patient/i.test(item.text || "")
+            return (
+              <SmartLink
+                key={idx}
+                href={item.href}
+                className={`${styles.ctaBarBtn} ${isGreen ? styles.ctaBarGreen : ""}`}
+              >
+                {item.text}
+              </SmartLink>
+            )
+          })}
         </div>
       )
     case 'cta-card-group':
@@ -227,7 +277,11 @@ function renderBlock(block, key, opts) {
     case 'html':
       return <RichHtml key={key} html={block.html} className={styles.richText} />
     case 'image': {
-      const imgClass = opts.roundPhotos ? styles.roundImg : styles.image
+      const imgClass = opts.roundPhotos
+        ? styles.roundImg
+        : isSmallIconSrc(block.src)
+          ? styles.smallIcon
+          : styles.image
       const img = <img src={withBase(block.src)} alt={block.alt || ''} className={imgClass} />
       return block.href ? (
         <SmartLink key={key} href={block.href} className={styles.imageWrap}>
@@ -319,10 +373,22 @@ export default function SectionRenderer({
         ? styles.sectionBlue
         : variant === 'teal'
           ? styles.sectionTeal
-          : ''
+          : variant === 'wave'
+            ? styles.sectionWave
+            : ''
+
+  const sectionStyle =
+    variant === 'tint'
+      ? { backgroundImage: `url(${withBase("/images/ballard-light-pattern2.png")})` }
+      : variant === 'wave'
+        ? { backgroundImage: `url(${withBase("/images/ballard-dark-pattern.jpg")})` }
+        : undefined
 
   return (
-    <section className={`${compact ? styles.sectionCompact : styles.section} ${variantClass}`}>
+    <section
+      className={`${compact ? styles.sectionCompact : styles.section} ${variantClass}`}
+      style={sectionStyle}
+    >
       <div className={compact ? '' : 'container'}>
         <div className={`${styles.grid} ${colGridClass(cols.length)}`}>
           {cols.map((col, idx) => renderColumn(col, `col-${idx}`, opts))}

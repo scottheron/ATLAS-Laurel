@@ -43,7 +43,7 @@ export default function ContentPage({ slug }) {
           <div className={styles.sidebarLayout}>
             <div className={styles.mainCol}>
               {sections.map((section, idx) => (
-                <SectionRenderer key={idx} section={section} variant="white" compact />
+                <SectionRenderer key={idx} section={section} variant="white" compact centeredHeader />
               ))}
             </div>
             <Sidebar />
@@ -68,21 +68,26 @@ export default function ContentPage({ slug }) {
         let variant = idx % 2 === 1 ? 'tint' : 'white'
         let teamGrid = false
         let aquaHeadings = false
-        let centeredHeader = false
+        let centeredHeader = section.columns?.length === 1
 
         if (slug === 'contact-us') {
+          centeredHeader = idx === 3
           if (idx === 0) variant = 'blue'
           if (idx === 3) variant = 'teal'
         }
-        if (slug === 'meet-our-team') {
-          if (idx === 0) centeredHeader = true
-          if (section.columns?.length === 4) {
-            teamGrid = true
-            variant = 'white'
-          }
+        if (slug === 'dental-hygiene') {
+          if (idx === 0) variant = 'white'
+          if (idx === 1) variant = 'teal'
+          if (idx === 2) variant = 'wave'
+          if (idx === 3) variant = 'tint'
+          if (idx === 4) variant = 'white'
+          if (idx === 6) variant = 'teal'
+          if (idx === 7) variant = 'tint'
         }
-        if (slug === 'meet-our-doctors') {
-          if (idx === 0 || idx === 2) aquaHeadings = true
+        if (slug === 'new-patient-info') {
+          if (idx === 0) variant = 'tint'
+          if (idx === 1) variant = 'white'
+          if (idx === 3) variant = 'tint'
         }
 
         return (

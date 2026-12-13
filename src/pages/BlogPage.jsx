@@ -5,7 +5,7 @@ import { withBase } from '../lib/url'
 import Sidebar from '../components/Sidebar'
 import styles from './BlogPage.module.css'
 
-const PAGE_SIZE = 10
+const PAGE_SIZE = 6
 
 export default function BlogPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -55,7 +55,7 @@ export default function BlogPage() {
         <div className="container">
           <h1 className={styles.bannerTitle}>Our Dental Blog</h1>
           <p className={styles.bannerSub}>
-            Dental health tips, clinic news, and community updates from Port Angeles
+            Helping Your Smile And Learn More About Dental Health
           </p>
         </div>
       </section>
