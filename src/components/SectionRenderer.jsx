@@ -213,10 +213,10 @@ function renderBlock(block, key, opts) {
       const hClass =
         opts.aquaHeadings && Tag === 'h2'
           ? styles.aquaHeading
-          : opts.centeredHeader && (Tag === 'h2' || Tag === 'h3')
-            ? Tag === 'h2'
-              ? styles.centerHeading
-              : styles.centerAquaSub
+          : opts.centeredHeader && (Tag === 'h2' || Tag === 'h3' || Tag === 'h4')
+            ? Tag === 'h4'
+              ? styles.centerAquaSub
+              : styles.centerHeading
             : ''
       return (
         <Tag key={key} className={hClass}>

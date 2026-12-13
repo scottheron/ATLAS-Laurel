@@ -47,11 +47,11 @@ export default function HomePage() {
   const page = pages.home
 
   useEffect(() => {
-    document.title = page.metaTitle
+    document.title = page.metaTitle || 'Laurel Dental Clinic | Port Angeles Dentist'
   }, [page.metaTitle])
 
   // Sections 0..2 are the wave banner, hero, and 3-col feature strip (rendered faithfully above)
-  const bodySections = (page.sections || []).slice(3)
+  const bodySections = page.sections || []
 
   return (
     <div data-testid="home-page">
