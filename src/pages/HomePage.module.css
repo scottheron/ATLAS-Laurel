@@ -1,78 +1,79 @@
 .waveBanner {
-  background-color: #467b83;
-  background-size: 420px auto;
+  background-color: #4a7f89;
+  background-size: 460px auto;
   background-repeat: repeat;
   color: var(--color-white);
   text-align: center;
-  padding: 16px 20px;
+  padding: 20px 20px;
   font-family: var(--font-heading);
-  font-size: 18px;
-  font-weight: 500;
+  font-size: 20px;
+  font-weight: 400;
   letter-spacing: 0.01em;
 }
 
 .hero {
   position: relative;
-  min-height: 460px;
+  min-height: 510px;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   background-size: cover;
   background-position: center bottom;
-  padding: 72px 20px;
+  padding: 80px 20px;
   color: var(--color-white);
 }
 
 .heroOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(28, 36, 42, 0.56) 0%, rgba(20, 38, 46, 0.5) 100%);
+  background: linear-gradient(180deg, rgba(28, 36, 42, 0.56) 0%, rgba(20, 38, 46, 0.48) 100%);
 }
 
 .heroContent {
   position: relative;
   z-index: 1;
-  max-width: 900px;
+  max-width: 1120px;
   width: 100%;
 }
 
 .heroTitle {
   color: var(--color-white);
   font-family: var(--font-heading);
-  font-size: clamp(30px, 4.5vw, 46px);
+  font-size: clamp(24px, 4.5vw, 46px);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   margin: 0 0 12px;
 }
 
 .heroSub {
-  color: rgba(255, 255, 255, 0.95);
-  font-family: var(--font-heading);
-  font-size: clamp(18px, 2.2vw, 22px);
+  color: rgba(255, 255, 255, 0.96);
+  font-family: var(--font-body);
+  font-size: clamp(18px, 2.2vw, 24px);
   font-weight: 400;
-  margin: 0 0 32px;
+  margin: 0 0 34px;
 }
 
 .heroButtons {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  max-width: 820px;
+  gap: 14px;
+  max-width: 1100px;
   margin: 0 auto;
 }
 
 .heroBtn {
   width: 100%;
-  padding: 16px 24px;
-  font-size: 13px;
+  padding: 17px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
 }
 
 .featuresStrip {
   background: #f1f3f4;
-  border-bottom: 1px solid #e4e8ea;
-  padding: 30px 0;
+  padding: 34px 0;
 }
 
 .featuresGrid {
@@ -88,44 +89,585 @@
 }
 
 .featureIcon {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   color: var(--color-primary);
   flex-shrink: 0;
   margin-top: 2px;
 }
 
 .featureTitle {
-  font-family: var(--font-accent);
-  font-size: 13px;
+  font-family: var(--font-heading);
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
   color: var(--color-primary);
-  margin: 0 0 6px;
+  margin: 0 0 4px;
 }
 
 .featureText {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--color-text-muted);
+  color: #465359;
   margin: 0;
 }
 
-@media (max-width: 820px) {
+/* Section 4: Intro */
+.introSection {
+  background: var(--color-white);
+  padding: 58px 0 48px;
+}
+
+.introHeading {
+  text-align: center;
+  color: #1e6a94;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.introSub {
+  text-align: center;
+  color: #1e6a94;
+  font-family: var(--font-heading);
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 500;
+  margin: 0 0 40px;
+}
+
+.introGrid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.introColHeadingDark {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 14px;
+}
+
+.introColHeadingBlue {
+  color: #1e6a94;
+  text-transform: capitalize;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 500;
+  margin: 22px 0 12px;
+}
+
+.introHtml p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #2f383d;
+  margin: 0 0 16px;
+}
+
+.introHtml a {
+  color: #1e6a94;
+  font-weight: 600;
+}
+
+.introRight {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.introPhoto {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+.stackedBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fullWidthBtn {
+  width: 100%;
+  text-align: center;
+  padding: 15px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+}
+
+.assocLogoRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 36px;
+  margin-top: 52px;
+  padding-top: 8px;
+}
+
+.assocLogoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.assocLogoImg {
+  max-height: 82px;
+  max-width: 190px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Section 6: Sharing the Same Goal */
+.goalSection {
+  background: var(--color-primary);
+  color: var(--color-white);
+  padding: 64px 0 72px;
+}
+
+.goalHeading {
+  text-align: center;
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+.goalSub {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 18px;
+  margin: 0 0 48px;
+}
+
+.goalRows {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.goalRow {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.goalRow:nth-child(2) {
+  grid-template-columns: 1.6fr 1fr;
+}
+
+.goalPhotoWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.goalCircleImg {
+  width: 245px;
+  height: 245px;
+  border-radius: 50%;
+  border: 9px solid var(--color-white);
+  object-fit: cover;
+  display: block;
+}
+
+.goalItemTitle {
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.goalItemCopy p {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* Section 7: Guiding Patients + Services + 3 Overlay Tiles */
+.servicesSection {
+  background: var(--color-white);
+  padding: 64px 0 68px;
+}
+
+.svcHeading {
+  text-align: center;
+  color: #1e6a94;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+.svcSub {
+  text-align: center;
+  color: var(--color-green);
+  font-family: var(--font-heading);
+  font-size: clamp(18px, 2vw, 21px);
+  font-weight: 500;
+  margin: 0 0 22px;
+}
+
+.svcIntro {
+  max-width: 960px;
+  margin: 0 auto 38px;
+  text-align: center;
+}
+
+.svcIntro p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #364147;
+  margin: 0;
+}
+
+.svcRuleRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0 0 26px;
+}
+
+.svcRuleLabel {
+  color: #1e6a94;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.svcRuleLine {
+  flex: 1;
+  height: 1px;
+  background: #6ea2bf;
+}
+
+.svcListGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-bottom: 40px;
+}
+
+.svcCatHeading {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-weight: 700;
+  color: #1e6a94;
+  margin: 0 0 10px;
+}
+
+.svcCatHeading a {
+  color: #1e6a94;
+  text-decoration: none;
+}
+
+.svcCatHeading a:hover {
+  text-decoration: underline;
+}
+
+.svcCheckList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.svcCheckItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.checkSvg {
+  width: 17px;
+  height: 17px;
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.svcLink {
+  color: #1e6a94;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.svcLink:hover {
+  text-decoration: underline;
+}
+
+.svcPlain {
+  color: #1e6a94;
+  font-weight: 500;
+}
+
+/* 3 Full-Bleed Touching Overlay Tiles */
+.overlayTiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+}
+
+.overlayTile {
+  position: relative;
+  display: block;
+  height: 390px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.overlayTileImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.overlayTile:hover .overlayTileImg {
+  transform: scale(1.04);
+}
+
+.overlayTileShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(24, 38, 42, 0.25) 0%, rgba(20, 38, 44, 0.78) 100%);
+}
+
+.overlayTileContent {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 22px;
+  color: var(--color-white);
+}
+
+.overlayTileTitle {
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.overlayTileText {
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* Section 8: Insurance Providers */
+.insuranceSection {
+  padding: 58px 0 64px;
+  text-align: center;
+}
+
+.insuranceHeading {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(22px, 2.8vw, 29px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 36px;
+}
+
+.insuranceLogos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 140px;
+}
+
+.insuranceLogoLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.insuranceLogoImg {
+  max-height: 86px;
+  max-width: 240px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Section 9: Office Exterior Photo Banner */
+.officeBanner {
+  width: 100%;
+  height: 410px;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Section 10: Visit Our One-of-a-Kind Office */
+.visitSection {
+  padding: 60px 0 64px;
+  text-align: center;
+}
+
+.visitInner {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.visitHeading {
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 31px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.visitSub {
+  color: #3d4a50;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 400;
+  margin: 0 0 20px;
+}
+
+.visitRule {
+  border: 0;
+  border-top: 1px solid #8fa3ac;
+  margin: 20px auto;
+}
+
+.visitClinic {
+  color: #1e6a94;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+
+.visitContactList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.visitContactList li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.visitContactList a {
+  color: #1e6a94;
+  text-decoration: none;
+}
+
+.visitContactList a:hover {
+  text-decoration: underline;
+}
+
+.visitIcon {
+  width: 20px;
+  height: 20px;
+  color: #1e6a94;
+  flex-shrink: 0;
+}
+
+.visitFootNote {
+  color: #1e6a94;
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Section 11: Full-Bleed Map */
+.mapWrap {
+  width: 100%;
+  line-height: 0;
+}
+
+.fullMap {
+  width: 100%;
+  height: 440px;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .introGrid,
+  .goalRow,
+  .goalRow:nth-child(2),
+  .svcListGrid,
+  .overlayTiles {
+    grid-template-columns: 1fr;
+  }
+
   .featuresGrid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
+
+  .insuranceLogos {
+    gap: 48px;
+  }
+
+  .officeBanner {
+    height: 280px;
+  }
 }
 
 @media (max-width: 640px) {
+  .waveBanner {
+    font-size: 16px;
+    padding: 16px 14px;
+  }
+
   .hero {
-    min-height: 380px;
+    min-height: 390px;
     padding: 52px 16px;
   }
 
   .heroButtons {
     grid-template-columns: 1fr;
+  }
+
+  .overlayTile {
+    height: 300px;
   }
 }

@@ -1,5 +1,5 @@
 .footer {
-  background: var(--color-primary);
+  background: #54595f;
   color: rgba(255, 255, 255, 0.92);
   padding: 52px 0 0;
   margin-top: auto;
@@ -8,35 +8,57 @@
 .grid {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 20px 44px;
+  padding: 0 24px 48px;
   display: grid;
-  grid-template-columns: 1.3fr 1.1fr 0.9fr 0.8fr;
+  grid-template-columns: 1.35fr 1.15fr 0.85fr 0.8fr;
   gap: 32px;
 }
 
 .heading {
-  font-family: var(--font-accent);
-  font-size: 14px;
+  font-family: var(--font-heading);
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-secondary);
+  color: var(--color-white);
+  margin: 0 0 18px;
+}
+
+.clinicName {
+  font-size: 18px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
   margin: 0 0 16px;
 }
 
-.list {
+.list,
+.navList {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
   font-size: 14px;
+}
+
+.iconRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  color: var(--color-secondary);
+  flex-shrink: 0;
 }
 
 .link {
   color: rgba(255, 255, 255, 0.92);
   text-decoration: none;
+  font-weight: 500;
 }
 
 .link:hover {
@@ -44,35 +66,57 @@
 }
 
 .hoursRow {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
   font-size: 14px;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.45;
+}
+
+.hoursRow strong {
+  color: var(--color-white);
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bullet {
+  color: var(--color-secondary);
+  font-size: 15px;
+  line-height: 1;
+}
+
+.aquaLink {
+  color: var(--color-secondary);
+  text-decoration: underline;
+  font-size: 14px;
+}
+
+.aquaLink:hover {
+  color: var(--color-white);
 }
 
 .socialLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.14);
   color: var(--color-white);
-  transition: background-color 0.18s ease;
+  transition: color 0.18s ease;
 }
 
 .socialLink:hover {
-  background: var(--color-secondary);
-  color: var(--color-primary-dark);
+  color: var(--color-secondary);
 }
 
 .bottom {
-  background: var(--color-primary-dark);
+  background: #464a4f;
   text-align: center;
   padding: 16px 20px;
   font-size: 13px;
-  color: rgba(255, 255, 255, 0.82);
+  color: var(--color-secondary);
 }
 
 @media (max-width: 900px) {
