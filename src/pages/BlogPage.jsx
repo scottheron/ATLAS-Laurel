@@ -7,6 +7,17 @@ import styles from './BlogPage.module.css'
 
 const PAGE_SIZE = 6
 
+function formatPostDate(iso) {
+  if (!iso) return ''
+  const d = new Date(`${iso}T12:00:00`)
+  if (Number.isNaN(d.getTime())) return iso
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+}
+
 export default function BlogPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const q = searchParams.get('q') || ''
@@ -16,12 +27,6 @@ export default function BlogPage() {
 
   useEffect(() => {
     document.title = 'Port Angeles Dental Blog - Laurel Dental Clinic'
-  }, [])
-
-  const categories = useMemo(() => {
-    const set = new Set()
-    posts.forEach((p) => (p.categories || []).forEach((c) => set.add(c)))
-    return Array.from(set).sort()
   }, [])
 
   const filtered = useMemo(() => {
@@ -50,10 +55,10 @@ export default function BlogPage() {
   }
 
   return (
-    <div data-testid="page-blog">
+    <div className={styles.gpPage} data-testid="page-blog">
       <section className={styles.banner}>
         <div className="container">
-          <h1 className={styles.bannerTitle}>Our Dental Blog</h1>
+          <h1 className={styles.bannerTitle}>OUR DENTAL BLOG</h1>
           <p className={styles.bannerSub}>
             Helping Your Smile And Learn More About Dental Health
           </p>
@@ -63,38 +68,23 @@ export default function BlogPage() {
       <div className="container">
         <div className={styles.layout}>
           <div className={styles.main}>
-            <div className={styles.filters}>
-              <input
-                type="search"
-                value={q}
-                onChange={(e) => updateParam('q', e.target.value)}
-                placeholder="Filter posts..."
-                className={styles.searchInput}
-                aria-label="Filter blog posts"
-              />
-              <select
-                value={category}
-                onChange={(e) => updateParam('category', e.target.value)}
-                className={styles.select}
-                aria-label="Filter by category"
-              >
-                <option value="">All Categories</option>
-                {categories.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-              {(q || category || year) && (
+            {(q || category || year) && (
+              <div className={styles.activeFilter}>
+                <span>
+                  Showing results
+                  {q ? ` for "${q}"` : ''}
+                  {year ? ` in ${year}` : ''}
+                  {category ? ` (${category})` : ''}
+                </span>
                 <button
                   type="button"
-                  className="btn btn-teal"
+                  className={styles.resetBtn}
                   onClick={() => setSearchParams({})}
                 >
-                  Reset
+                  Clear filter
                 </button>
-              )}
-            </div>
+              </div>
+            )}
 
             <div className={styles.postList}>
               {slice.map((post) => (
@@ -102,25 +92,26 @@ export default function BlogPage() {
                   {(post.featuredImage || post.featured_image) && (
                     <Link to={`/${post.slug}`} className={styles.thumbLink}>
                       <img
-                        src={withBase(((post.featuredImage || post.featured_image).startsWith("/") ? (post.featuredImage || post.featured_image) : `/images/${post.featuredImage || post.featured_image}`))}
+                        src={withBase(
+                          (post.featuredImage || post.featured_image).startsWith('/')
+                            ? post.featuredImage || post.featured_image
+                            : `/images/${post.featuredImage || post.featured_image}`
+                        )}
                         alt={post.title}
                         className={styles.thumb}
                       />
                     </Link>
                   )}
                   <div className={styles.postBody}>
-                    <div className={styles.meta}>
-                      {post.date && <time dateTime={post.date}>{post.date}</time>}
-                      {post.categories?.length > 0 && (
-                        <span> · {post.categories.join(', ')}</span>
-                      )}
-                    </div>
                     <h2 className={styles.postTitle}>
                       <Link to={`/${post.slug}`}>{post.title}</Link>
                     </h2>
+                    <div className={styles.meta}>
+                      {post.date && <time dateTime={post.date}>{formatPostDate(post.date)}</time>}
+                    </div>
                     {post.excerpt && <p className={styles.excerpt}>{post.excerpt}</p>}
-                    <Link to={`/${post.slug}`} className="btn btn-teal">
-                      Read More
+                    <Link to={`/${post.slug}`} className={styles.readMore}>
+                      Read More »
                     </Link>
                   </div>
                 </article>
@@ -130,16 +121,25 @@ export default function BlogPage() {
 
             {totalPages > 1 && (
               <nav className={styles.pagination} aria-label="Blog pagination">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    className={`${styles.pageBtn} ${n === safePage ? styles.pageBtnActive : ''}`}
-                    onClick={() => updateParam('page', String(n))}
-                  >
-                    {n}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  className={styles.pageBtn}
+                  disabled={safePage <= 1}
+                  onClick={() => updateParam('page', String(safePage - 1))}
+                >
+                  « Previous
+                </button>
+                <span className={styles.pageInfo}>
+                  Page {safePage} of {totalPages}
+                </span>
+                <button
+                  type="button"
+                  className={styles.pageBtn}
+                  disabled={safePage >= totalPages}
+                  onClick={() => updateParam('page', String(safePage + 1))}
+                >
+                  Next »
+                </button>
               </nav>
             )}
           </div>

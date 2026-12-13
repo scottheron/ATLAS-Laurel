@@ -1,31 +1,18 @@
-.banner {
-  background: var(--color-primary);
-  color: var(--color-white);
-  padding: 48px 0;
-  text-align: center;
-}
-
-.meta {
-  font-size: 14px;
-  color: var(--color-sky);
-  margin-bottom: 10px;
-}
-
-.title {
-  color: var(--color-white);
-  margin: 0;
-  font-size: clamp(24px, 3vw, 36px);
+.gpPage {
+  background: #f7f8f9;
+  padding: 36px 0 64px;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 40px;
-  padding: 44px 0 64px;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 36px;
   align-items: start;
 }
 
 .article {
+  background: #ffffff;
+  padding: 36px 40px;
   min-width: 0;
   overflow-x: hidden;
 }
@@ -34,28 +21,78 @@
   width: 100%;
   max-height: 440px;
   object-fit: cover;
-  border-radius: 6px;
   margin-bottom: 24px;
   display: block;
+}
+
+.title {
+  color: #25505a;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0 0 8px;
+}
+
+.meta {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 22px;
 }
 
 .body {
   font-size: 16px;
   line-height: 1.75;
+  color: var(--color-text);
+}
+
+.body img {
+  max-width: min(100%, 420px);
+  height: auto;
+  display: block;
+  margin: 18px 0;
+}
+
+.postCta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.ctaBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 16px;
+  background: #25505a;
+  color: #ffffff !important;
+  font-family: var(--font-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.ctaBtn:hover {
+  filter: brightness(1.08);
 }
 
 .postNav {
   display: flex;
   justify-content: space-between;
   gap: 20px;
-  margin-top: 40px;
-  padding-top: 24px;
+  margin-top: 36px;
+  padding-top: 20px;
   border-top: 1px solid var(--color-border);
   flex-wrap: wrap;
 }
 
 .navLink {
-  color: var(--color-primary);
+  color: #145e95;
   font-weight: 600;
   text-decoration: none;
 }
@@ -66,6 +103,16 @@
 
 @media (max-width: 960px) {
   .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .article {
+    padding: 24px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .postCta {
     grid-template-columns: 1fr;
   }
 }

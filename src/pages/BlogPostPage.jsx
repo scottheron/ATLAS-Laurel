@@ -2,10 +2,22 @@ import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import posts from '../data/posts.json'
 import { withBase } from '../lib/url'
+import { clinic } from '../data/clinic'
 import RichHtml from '../components/RichHtml'
 import Sidebar from '../components/Sidebar'
 import NotFoundPage from './NotFoundPage'
 import styles from './BlogPostPage.module.css'
+
+function formatPostDate(iso) {
+  if (!iso) return ''
+  const d = new Date(`${iso}T12:00:00`)
+  if (Number.isNaN(d.getTime())) return iso
+  return d.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+  })
+}
 
 export default function BlogPostPage({ slug: propSlug }) {
   const params = useParams()
@@ -23,30 +35,38 @@ export default function BlogPostPage({ slug: propSlug }) {
 
   const prev = idx > 0 ? posts[idx - 1] : null
   const next = idx < posts.length - 1 ? posts[idx + 1] : null
+  const featured = post.featuredImage || post.featured_image
+  const featuredPath = featured
+    ? withBase(featured.startsWith('/') ? featured : `/images/${featured}`)
+    : ''
+  const featuredName = featured ? featured.split('/').pop() : ''
+  const htmlHasFeatured = featuredName && (post.html || '').includes(featuredName)
 
   return (
-    <div data-testid={`post-${slug}`}>
-      <section className={styles.banner}>
-        <div className="container">
-          <div className={styles.meta}>
-            {post.date && <time dateTime={post.date}>{post.date}</time>}
-            {post.categories?.length > 0 && <span> · {post.categories.join(', ')}</span>}
-          </div>
-          <h1 className={styles.title}>{post.title}</h1>
-        </div>
-      </section>
-
+    <div className={styles.gpPage} data-testid={`post-${slug}`}>
       <div className="container">
         <div className={styles.layout}>
           <article className={styles.article}>
-            {(post.featuredImage || post.featured_image) && (
-              <img
-                src={withBase(((post.featuredImage || post.featured_image).startsWith("/") ? (post.featuredImage || post.featured_image) : `/images/${post.featuredImage || post.featured_image}`))}
-                alt={post.title}
-                className={styles.featured}
-              />
+            {featuredPath && !htmlHasFeatured && (
+              <img src={featuredPath} alt={post.title} className={styles.featured} />
             )}
+
+            <h1 className={styles.title}>{post.title}</h1>
+            <div className={styles.meta}>
+              {post.date && <time dateTime={post.date}>{formatPostDate(post.date)}</time>}
+              {post.categories?.length > 0 && <span> · {post.categories.join(', ')}</span>}
+            </div>
+
             <RichHtml html={post.html} className={styles.body} />
+
+            <div className={styles.postCta}>
+              <a href={clinic.phoneHref} className={styles.ctaBtn}>
+                CALL NOW: {clinic.phone}
+              </a>
+              <Link to="/contact-us" className={styles.ctaBtn}>
+                BOOK AN APPOINTMENT
+              </Link>
+            </div>
 
             <nav className={styles.postNav} aria-label="Post navigation">
               <div>

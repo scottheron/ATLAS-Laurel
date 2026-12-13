@@ -1,29 +1,48 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  background: var(--color-surface);
-  padding: 28px;
-  border-radius: 8px;
-  border: 1px solid var(--color-border);
-  max-width: 560px;
+  gap: 12px;
+  background: #ffffff;
+  padding: 22px 20px;
+  border-radius: 4px;
+  border: 1px solid #dde3e6;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  max-width: 380px;
+  margin: 0 auto;
 }
 
 .input,
 .textarea {
   width: 100%;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border: 1px solid #cbd5d8;
-  border-radius: 4px;
+  border-radius: 3px;
   font-family: var(--font-body);
-  font-size: 15px;
+  font-size: 14px;
   color: var(--color-primary);
   background: var(--color-white);
 }
 
 .textarea {
-  min-height: 110px;
+  min-height: 96px;
   resize: vertical;
+}
+
+.form button[type='submit'] {
+  background: #57c5cc !important;
+  color: #ffffff !important;
+  border: none;
+  width: 100%;
+  min-height: 42px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.form button[type='submit']:hover {
+  filter: brightness(0.95);
 }
 
 .success {
@@ -39,16 +58,18 @@
   padding: 0;
   margin: 0;
 }
+
 .checkboxRow {
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px 22px;
+  flex-direction: column;
+  gap: 6px;
   margin-top: 6px;
 }
+
 .checkboxLabel {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 15px;
+  font-size: 14px;
   cursor: pointer;
 }
